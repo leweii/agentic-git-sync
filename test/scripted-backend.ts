@@ -4,7 +4,7 @@
  * the model was shown (transcript contents, secret scrubbing, call counts).
  */
 
-import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
+import type { AssistantMessage, Usage, JsonObject } from "@earendil-works/pi-ai";
 import type { BackendChatRequest, ToolCallBackend } from "../src/ai/piBackends";
 
 function usage(): Usage {
@@ -30,7 +30,7 @@ export function toolCallMessage(
     role: "assistant",
     content: [
       ...(thought ? ([{ type: "text", text: thought }] as const) : []),
-      { type: "toolCall", id: `scripted_call_${++callSeq}`, name: action, arguments: args },
+      { type: "toolCall", id: `scripted_call_${++callSeq}`, name: action, arguments: args as JsonObject },
     ],
     api: "scripted",
     provider: "scripted",

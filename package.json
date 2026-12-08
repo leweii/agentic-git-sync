@@ -27,8 +27,8 @@
     "vitest": "^4.1.6"
   },
   "dependencies": {
-    "@earendil-works/pi-agent-core": "^0.84.1",
-    "@earendil-works/pi-ai": "^0.84.1",
+    "@earendil-works/pi-agent-core": "^1.8.0",
+    "@earendil-works/pi-ai": "^1.8.0",
     "simple-git": "^3.22.0"
   }
 }
