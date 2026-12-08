@@ -257,8 +257,10 @@ export class GitReActAgent {
       toolExecution: "sequential",
       beforeToolCall: async (c) => this.beforeToolCall(run, c),
       afterToolCall: async (c) => this.afterToolCall(c),
-      shouldStopAfterTurn: async () =>
-        !!run.finished || !!run.abort || run.steps.length >= MAX_STEPS,
+      finishTurn: async () =>
+        run.finished || run.abort || run.steps.length >= MAX_STEPS
+          ? { action: "end" as const }
+          : undefined,
     });
 
     this.subscribeTraceRecorder(agent, run);

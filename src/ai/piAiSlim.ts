@@ -5,7 +5,7 @@
  * esbuild.config.mjs / vitest.config.ts). pi-ai's real index barrel drags in
  * provider SDKs (@anthropic-ai/sdk, openai, @google/genai, AWS Bedrock, …)
  * that must never reach the plugin bundle — we do our own HTTP via Obsidian's
- * `requestUrl` in piBackends.ts. The agent runtime only needs these three
+ * `requestUrl` in piBackends.ts. The agent runtime only needs these
  * utilities, so we re-export exactly them from their deep dist paths.
  *
  * `@earendil-works/pi-agent-core/dist/agent-loop.js` imports `EventStream`
@@ -23,4 +23,17 @@ export {
   validateToolCall,
   validateToolArguments,
 } from "../../node_modules/@earendil-works/pi-ai/dist/utils/validation.js";
+export {
+  createInitialSystemMessage,
+  getCurrentSystemMessage,
+  getCurrentSystemPrompt,
+  toToolDeclaration,
+  getCurrentTools,
+  getToolStateChanges,
+  normalizeContext,
+} from "../../node_modules/@earendil-works/pi-ai/dist/utils/transcript.js";
+export {
+  mergeClientIdentity,
+  PI_ATTRIBUTION,
+} from "../../node_modules/@earendil-works/pi-ai/dist/utils/identity.js";
 export { uuidv7 } from "../../node_modules/@earendil-works/pi-ai/dist/utils/uuid.js";

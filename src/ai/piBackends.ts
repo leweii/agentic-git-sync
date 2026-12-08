@@ -16,6 +16,7 @@
 import { requestUrl } from "obsidian";
 import type {
   AssistantMessage,
+  JsonObject,
   Message,
   TextContent,
   Tool,
@@ -191,7 +192,7 @@ export class AnthropicBackend implements ToolCallBackend {
           type: "toolCall",
           id: block.id,
           name: block.name,
-          arguments: (block.input ?? {}),
+          arguments: (block.input ?? {}) as JsonObject,
         });
       }
     }
@@ -309,7 +310,7 @@ export class OpenAICompatBackend implements ToolCallBackend {
         type: "toolCall",
         id: tc.id ?? `call_${content.length}`,
         name: tc.function.name,
-        arguments: args,
+        arguments: args as JsonObject,
       });
     }
 
@@ -451,7 +452,7 @@ export class GeminiBackend implements ToolCallBackend {
           // Gemini has no call ids — synthesize unique ones for the transcript.
           id: `gemini_call_${Date.now()}_${callSeq++}`,
           name: part.functionCall.name,
-          arguments: part.functionCall.args ?? {},
+          arguments: (part.functionCall.args ?? {}) as JsonObject,
         });
       }
     }

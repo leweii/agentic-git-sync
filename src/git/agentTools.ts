@@ -18,7 +18,6 @@
  * is an untrusted planner and tool-level checks can't see the whole trace.
  */
 
-import type { TSchema } from "typebox";
 import type { SimpleGit } from "simple-git";
 import type { AgentTool, AgentToolResult } from "@earendil-works/pi-agent-core";
 import { OBSERVATION_TOOLS, type ObservationContext } from "./observationTools";
@@ -44,9 +43,9 @@ const CONFIDENCE = {
     "Your confidence (0-5) that this action is correct AND safe given the evidence so far. Destructive actions require >= 4, catastrophic ones == 5.",
 };
 
-const NO_PARAMS = { type: "object", properties: {} } as unknown;
+const NO_PARAMS: object = { type: "object", properties: {} };
 
-function schema(properties: Record<string, unknown>, required: string[]): TSchema {
+function schema(properties: Record<string, unknown>, required: string[]): object {
   return { type: "object", properties, required };
 }
 

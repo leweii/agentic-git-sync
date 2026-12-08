@@ -74,7 +74,11 @@ function parseProviderFile(id) {
   const file = path.join(providersDir, `${id}.js`);
   const src = fs.readFileSync(file, "utf8");
   const name = src.match(/name:\s*"([^"]+)"/)?.[1];
-  const baseUrl = src.match(/baseUrl:\s*"([^"]+)"/)?.[1];
+  // pi 1.x: baseUrl is either an inline literal or a `*_BASE_URL = "..."`
+  // constant at the top of the provider file; models also carry their own
+  // baseUrl (used as a last-resort fallback in the main loop).
+  const baseUrl =
+    src.match(/baseUrl:\s*"([^"]+)"/)?.[1] ?? src.match(/_BASE_URL\s*=\s*"([^"]+)"/)?.[1];
   if (!name) throw new Error(`no display name in ${file}`);
   return { name, baseUrl };
 }
@@ -86,6 +90,8 @@ function modelCatalogFor(id) {
   const seen = new Set();
   const models = [];
   for (const m of Object.values(byApi).flatMap((v) => Object.values(v))) {
+    // pi 1.x data files also hold image/classifier models (type !== "chat").
+    if (m.type && m.type !== "chat") continue;
     if (seen.has(m.id)) continue;
     seen.add(m.id);
     models.push(m);
@@ -119,9 +125,9 @@ function defaultModelFor(id, models) {
 const entries = [];
 for (const [id, overrides] of Object.entries(INCLUDE)) {
   const parsed = parseProviderFile(id);
-  const baseUrl = overrides.baseUrl ?? parsed.baseUrl;
-  if (!baseUrl) throw new Error(`no baseUrl for ${id}`);
   const models = modelCatalogFor(id);
+  const baseUrl = overrides.baseUrl ?? parsed.baseUrl ?? models.find((m) => m.baseUrl)?.baseUrl;
+  if (!baseUrl) throw new Error(`no baseUrl for ${id}`);
   entries.push({
     id,
     name: parsed.name,
