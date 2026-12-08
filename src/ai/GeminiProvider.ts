@@ -40,7 +40,7 @@ export class GeminiProvider implements AIProvider {
 
   constructor(private cfg: GeminiConfig) {
     this.baseUrl = cfg.baseUrl ?? "https://generativelanguage.googleapis.com/v1beta";
-    this.model = cfg.model ?? "gemini-2.5-flash";
+    this.model = cfg.model || "gemini-flash-latest";
     this.maxTokens = cfg.maxTokens ?? 4096;
     this.temperature = cfg.temperature ?? 0.2;
   }
@@ -153,5 +153,8 @@ function humanizeGeminiError(status: number, text: string | undefined): string {
       }
     } catch { /* fall through to default */ }
   }
-  return `Gemini HTTP ${status} — ${truncate(text, 200)}`;
+  const base = `Gemini HTTP ${status} — ${truncate(text, 200)}`;
+  // A 404 almost always means Google retired the model for this key.
+  if (status === 404) return `${base} (pick another model in Settings → AI → Model)`;
+  return base;
 }

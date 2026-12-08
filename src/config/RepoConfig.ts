@@ -99,8 +99,8 @@ export function parseRepoConfig(raw: unknown): RepoConfigV1 | null {
       activeProvider: typeof ai.activeProvider === "string" ? ai.activeProvider : "",
       mergeInstructions: typeof ai.mergeInstructions === "string" ? ai.mergeInstructions : "",
       openaiModel: typeof ai.openaiModel === "string" ? ai.openaiModel : "gpt-5.5",
-      geminiModel: typeof ai.geminiModel === "string" ? ai.geminiModel : "gemini-2.5-flash",
-      claudeModel: typeof ai.claudeModel === "string" ? ai.claudeModel : "claude-sonnet-4-5",
+      geminiModel: typeof ai.geminiModel === "string" ? ai.geminiModel : "",
+      claudeModel: typeof ai.claudeModel === "string" ? ai.claudeModel : "",
       deepseekModel: typeof ai.deepseekModel === "string" ? ai.deepseekModel : "deepseek-chat",
       sendFilePaths: typeof ai.sendFilePaths === "boolean" ? ai.sendFilePaths : true,
       sendGitMetadata: typeof ai.sendGitMetadata === "boolean" ? ai.sendGitMetadata : true,
@@ -158,8 +158,8 @@ export function settingsToRepoConfig(s: GitHubSyncSettings): RepoConfigV1 {
       // Legacy mirrors so pre-1.5 plugin versions sharing this repo file
       // still see their per-provider model overrides.
       openaiModel: s.ai.providers?.find((p) => p.provider === "openai")?.model || "gpt-5.5",
-      geminiModel: s.ai.providers?.find((p) => p.provider === "google")?.model || "gemini-2.5-flash",
-      claudeModel: s.ai.providers?.find((p) => p.provider === "anthropic")?.model || "claude-sonnet-4-5",
+      geminiModel: s.ai.providers?.find((p) => p.provider === "google")?.model || "",
+      claudeModel: s.ai.providers?.find((p) => p.provider === "anthropic")?.model || "",
       deepseekModel: s.ai.providers?.find((p) => p.provider === "deepseek")?.model || "deepseek-chat",
       sendFilePaths: s.ai.sendFilePaths,
       sendGitMetadata: s.ai.sendGitMetadata,

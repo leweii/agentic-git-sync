@@ -158,14 +158,18 @@ export interface GitHubSyncSettings {
  * instead of leaving users with a 404 from the provider API.
  */
 const STALE_MODEL_REPLACEMENTS: Record<string, string> = {
-  "gemini-1.5-flash":    "gemini-2.5-flash",
-  "gemini-1.5-flash-8b": "gemini-2.5-flash",
-  "gemini-2.0-flash":    "gemini-2.5-flash",
+  "gemini-1.5-flash":    "",
+  "gemini-1.5-flash-8b": "",
+  "gemini-2.0-flash":    "",
   // `gemini-3-flash` was set as a default during development but the
   // model never shipped under that public ID — installs that briefly
   // ran with it now 404 on every probe. Roll forward to the real
   // current-gen flash model.
-  "gemini-3-flash":      "gemini-2.5-flash",
+  "gemini-3-flash":      "",
+  // Google retired 2.5-flash for new API keys (HTTP 404 "no longer available
+  // to new users", issue #4). Empty = catalog default (gemini-flash-latest).
+  "gemini-2.5-flash":    "",
+  "claude-sonnet-4-5":   "",
   "gpt-4o-mini":         "gpt-5.5",
   "gpt-4.1-mini":        "gpt-5.5",
   "gpt-4.1-nano":        "gpt-5.5",
@@ -182,7 +186,7 @@ export function migrateStaleModels(ai: AISettings): AISettings {
   // back to the default so loadSettings produces a usable AISettings shape.
   const claudeModel = typeof ai.claudeModel === "string" && ai.claudeModel
     ? ai.claudeModel
-    : "claude-sonnet-4-5";
+    : "";
   const claudeToken = typeof ai.claudeToken === "string" ? ai.claudeToken : "";
   return {
     ...ai,
@@ -282,9 +286,9 @@ export const DEFAULT_SETTINGS: GitHubSyncSettings = {
     openaiToken: "",
     openaiModel: "gpt-5.5",
     geminiToken: "",
-    geminiModel: "gemini-2.5-flash",
+    geminiModel: "",
     claudeToken: "",
-    claudeModel: "claude-sonnet-4-5",
+    claudeModel: "",
     deepseekToken: "",
     deepseekModel: "deepseek-chat",
     sendFilePaths: true,
